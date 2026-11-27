@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marco Clerico — Ingegnere Informatico &amp; Cybersecurity Specialist</title>
+  <meta name="description" content="Portfolio professionale di Marco Clerico: Ingegnere Informatico, IT & Cybersecurity Specialist, Intelligent Manufacturing e Software Development." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DARKTRACE-INSPIRED DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --bg-void: #050508;
+      --bg-deep: #09090f;
+      --bg-card: #0e0e16;
+      --bg-card-hover: #13131e;
+      --bg-glass: rgba(14, 14, 22, 0.78);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-coral: rgba(255, 77, 41, 0.48);
+      --border-violet: rgba(139, 92, 246, 0.48);
+
+      --accent-coral: #ff4d29;
+      --accent-coral-warm: #ff6b35;
+      --accent-violet: #8b5cf6;
+      --accent-magenta: #c026d3;
+      --accent-emerald: #10b981;
+      --accent-cyan: #38bdf8;
+
+      --grad-brand: linear-gradient(135deg, #ff4d29 0%, #ff6b35 45%, #c026d3 100%);
+      --grad-coral: linear-gradient(135deg, #ff4d29 0%, #ff6b35 100%);
+      --grad-violet: linear-gradient(135deg, #8b5cf6 0%, #c026d3 100%);
+
+      --text-white: #ffffff;
+      --text-silver: #a1a1b5;
+      --text-muted: #6b6b80;
+
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 18px 42px -16px rgba(0, 0, 0, 0.85);
+      --shadow-coral: 0 0 32px rgba(255, 77, 41, 0.22);
+      --shadow-violet: 0 0 32px rgba(139, 92, 246, 0.2);
+
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       AMBIENT MESH BACKGROUND
+       ========================================================================== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 60% 45% at 12% 8%, rgba(255, 77, 41, 0.12), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 88% 18%, rgba(139, 92, 246, 0.14), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 92%, rgba(192, 38, 211, 0.08), transparent 65%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATION
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       STICKY GLASSMORPHIC NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(5, 5, 8, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.03em;
+      color: var(--text-white);
+    }
+
+    .wordmark-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--grad-brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 77, 41, 0.38);
+      flex-shrink: 0;
+    }
+
+    .wordmark-slash {
+      color: var(--accent-coral);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-silver);
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      margin-left: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--text-white);
+      color: var(--bg-void);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-coral);
+      color: var(--text-white);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 77, 41, 0.38);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-white);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       SEZIONI & EYEBROWS STILE DARKTRACE
+       ========================================================================== */
+    section {
+      padding: 96px 0;
+      scroll-margin-top: 72px;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-coral);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-violet {
+      color: #a78bfa;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+      max-width: 760px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text-white);
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-silver);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       1. HERO SECTION CON CANVAS NEURAL MESH
+       ========================================================================== */
+    .hero {
+      padding-top: 132px;
+      padding-bottom: 84px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    #neuralCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 77, 41, 0.08);
+      border: 1px solid rgba(255, 77, 41, 0.3);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #ff8c69;
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      box-shadow: 0 0 12px var(--accent-coral);
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.4vw, 4.75rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.03;
+      color: var(--text-white);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-headline {
+      font-family: var(--font-mono);
+      font-size: clamp(0.9rem, 1.45vw, 1.06rem);
+      font-weight: 500;
+      color: #d4d4e4;
+      margin-bottom: 24px;
+      line-height: 1.6;
+      max-width: 860px;
+    }
+
+    .hero-bio {
+      font-size: 1.06rem;
+      color: var(--text-silver);
+      max-width: 820px;
+      line-height: 1.78;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      min-height: 48px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .btn-coral {
+      background: var(--grad-coral);
+      color: var(--text-white);
+      box-shadow: 0 10px 30px rgba(255, 77, 41, 0.32);
+    }
+
+    .btn-coral:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(255, 77, 41, 0.46);
+    }
+
+    .btn-outline {
+      background: rgba(14, 14, 22, 0.72);
+      border: 1px solid var(--border-strong);
+      color: var(--text-white);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-violet);
+      background: rgba(139, 92, 246, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Strip delle 3 Qualifiche stile Darktrace */
+    .credentials-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .credential-card {
+      background: rgba(14, 14, 22, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .credential-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--grad-brand);
+      opacity: 0.65;
+    }
+
+    .credential-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .credential-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-coral);
+      margin-bottom: 6px;
+    }
+
+    .credential-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-white);
+      letter-spacing: -0.02em;
+    }
+
+    /* ==========================================================================
+       2. AMBITI DI SPECIALIZZAZIONE
+       ========================================================================== */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .enterprise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 30px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .enterprise-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-coral), var(--accent-violet));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .enterprise-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .enterprise-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 77, 41, 0.1);
+      border: 1px solid rgba(255, 77, 41, 0.25);
+      color: var(--accent-coral-warm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .card-icon.violet {
+      background: rgba(139, 92, 246, 0.12);
+      border-color: rgba(139, 92, 246, 0.3);
+      color: #a78bfa;
+    }
+
+    .card-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-coral);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card-eyebrow.violet {
+      color: #a78bfa;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--text-white);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .card-text {
+      font-size: 0.94rem;
+      color: var(--text-silver);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       3. STACK TECNOLOGICO PRINCIPALE & LINGUE
+       ========================================================================== */
+    .stack-section {
+      background: linear-gradient(180deg, rgba(9, 9, 15, 0.55) 0%, rgba(5, 5, 8, 0.9) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .stack-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: border-color var(--transition);
+    }
+
+    .stack-card:hover {
+      border-color: rgba(139, 92, 246, 0.38);
+    }
+
+    .stack-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stack-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-white);
+    }
+
+    .stack-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-coral);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-pill {
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #d4d4e4;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .tech-pill:hover {
+      border-color: var(--accent-coral);
+      background: rgba(255, 77, 41, 0.09);
+      color: var(--text-white);
+    }
+
+    .languages-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .lang-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a78bfa;
+    }
+
+    .lang-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .lang-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-white);
+    }
+
+    .lang-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      color: #c4b5fd;
+    }
+
+    /* ==========================================================================
+       4. PROGETTI SELEZIONATI
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      outline: none;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--grad-brand);
+      opacity: 0.45;
+      transition: opacity var(--transition);
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 10%, rgba(255, 77, 41, 0.12), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover,
+    .project-card:focus-visible {
+      background: var(--bg-card-hover);
+      border-color: var(--border-coral);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card), var(--shadow-coral);
+    }
+
+    .project-card:hover::before,
+    .project-card:hover::after,
+    .project-card:focus-visible::before,
+    .project-card:focus-visible::after {
+      opacity: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-coral-warm);
+    }
+
+    .project-tag.violet {
+      color: #a78bfa;
+    }
+
+    .project-badge-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-silver);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-white);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .project-summary {
+      font-size: 0.93rem;
+      color: var(--text-silver);
+      line-height: 1.68;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .project-mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d4d4e4;
+    }
+
+    .project-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-white);
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .project-card:hover .project-action {
+      color: var(--accent-coral-warm);
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       5. CTA CONTATTI & FOOTER SELF-HOSTED
+       ========================================================================== */
+    .contact-section {
+      padding-top: 40px;
+      padding-bottom: 96px;
+    }
+
+    .cta-banner {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 77, 41, 0.18), transparent 48%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.22), transparent 50%),
+        var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 5vw, 56px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-content {
+      max-width: 640px;
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .cta-text {
+      color: var(--text-silver);
+      font-size: 0.98rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #040407;
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-host-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-silver);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .footer-host-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       MODALE DETTAGLIO PROGETTO (DARKTRACE ENTERPRISE MODAL)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 3, 6, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      background: #0b0b12;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 77, 41, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.active .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(14, 14, 22, 0.95);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-coral);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-white);
+    }
+
+    .modal-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-silver);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-coral);
+      background: rgba(255, 77, 41, 0.15);
+      color: var(--text-white);
+    }
+
+    .modal-body {
+      padding: 28px 30px 34px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .modal-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .modal-intro {
+      font-size: 0.98rem;
+      color: #d4d4e4;
+      line-height: 1.72;
+      margin-bottom: 22px;
+    }
+
+    .modal-subhead {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding: 12px 14px 12px 32px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 0.89rem;
+      color: var(--text-silver);
+      line-height: 1.62;
+    }
+
+    .feature-list li::before {
+      content: "/";
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-coral);
+    }
+
+    .feature-list strong {
+      color: var(--text-white);
+    }
+
+    /* ==========================================================================
+       SEZIONE VISUALE MODALE: SWITCH TRA SCREENSHOT REALI & SIMULAZIONE UI
+       ========================================================================== */
+    .visual-showcase {
+      background: #08080e;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mode-btn {
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-silver);
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: var(--grad-coral);
+      color: var(--text-white);
+      box-shadow: 0 4px 14px rgba(255, 77, 41, 0.3);
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    /* Galleria Screenshot Reali (Allegati) */
+    .real-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 12px;
+    }
+
+    .shot-card {
+      background: #10101a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-coral);
+    }
+
+    .shot-thumb-wrap {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #07070c;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shot-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      gap: 8px;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 77, 41, 0.14), transparent 60%),
+        #0b0b14;
+    }
+
+    .shot-fallback.visible {
+      display: flex;
+    }
+
+    .shot-fallback-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 77, 41, 0.12);
+      border: 1px solid rgba(255, 77, 41, 0.32);
+      color: var(--accent-coral-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shot-fallback-file {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      padding: 3px 6px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+
+    .shot-fallback-hint {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .shot-caption {
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-white);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .shot-zoom-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-coral-warm);
+    }
+
+    .gallery-note {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Simulazione Interattiva Smartphone */
+    .sim-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sim-tab {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-silver);
+      transition: all var(--transition);
+    }
+
+    .sim-tab.active {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: var(--accent-violet);
+      color: var(--text-white);
+    }
+
+    .phone-sim {
+      width: 100%;
+      max-width: 268px;
+      aspect-ratio: 9 / 18.2;
+      background: #0c1118;
+      border: 5px solid #222232;
+      border-radius: 28px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+      font-size: 11px;
+      color: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .mock-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0;
+      overflow-y: auto;
+    }
+
+    .mock-card {
+      background: #141c26;
+      border: 1px solid #233042;
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .mock-power {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #00e676;
+      color: #04130b;
+      margin: 6px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 10px;
+      box-shadow: 0 0 22px rgba(0, 230, 118, 0.35);
+    }
+
+    .mock-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .mock-num {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .mock-green { color: #00e676; }
+    .mock-red { color: #f87171; }
+    .mock-cyan { color: #38bdf8; }
+    .mock-muted { color: #94a3b8; font-size: 9.5px; }
+
+    .mock-switch {
+      width: 26px;
+      height: 14px;
+      border-radius: 99px;
+      background: #00e676;
+      position: relative;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .mock-switch::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1e1b4b;
+      position: absolute;
+      right: 2px;
+      top: 2px;
+    }
+
+    .mock-cli-box {
+      font-family: var(--font-mono);
+      background: #080c14;
+      border: 1px solid #263348;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #00e676;
+      font-size: 9.5px;
+    }
+
+    .mock-copy-btn {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: rgba(255, 77, 41, 0.2);
+      border: 1px solid rgba(255, 77, 41, 0.45);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .mock-copy-btn:hover {
+      background: var(--accent-coral);
+    }
+
+    .mock-navbar {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 8.5px;
+      color: #64748b;
+    }
+
+    .mock-navbar .active-nav {
+      color: #00e676;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       NIDS/IPS ARCHITECTURE PIPELINE & LIVE ADAPTIVE CONSOLE
+       ========================================================================== */
+    .nids-visual-block {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pipeline-box {
+      background: #08080e;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .pipe-node {
+      background: #11111c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 15px 13px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pipe-node.coral {
+      border-color: var(--border-coral);
+      box-shadow: inset 0 0 24px rgba(255, 77, 41, 0.08);
+    }
+
+    .pipe-node.violet {
+      border-color: var(--border-violet);
+      box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.1);
+    }
+
+    .pipe-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-coral-warm);
+    }
+
+    .pipe-node-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .pipe-node-desc {
+      font-size: 0.76rem;
+      color: var(--text-silver);
+      line-height: 1.45;
+    }
+
+    .pipe-flow-bar {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 77, 41, 0.55);
+      background: linear-gradient(90deg, rgba(255, 77, 41, 0.08), rgba(139, 92, 246, 0.12), rgba(255, 77, 41, 0.08));
+      background-size: 200% 100%;
+      animation: flowShimmer 4.5s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #ffd0c2;
+      text-align: center;
+    }
+
+    @keyframes flowShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Console Live Human-in-the-Loop */
+    .soc-console {
+      background: #07070c;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .soc-header {
+      padding: 13px 18px;
+      background: rgba(139, 92, 246, 0.1);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .soc-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-white);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .soc-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--grad-coral);
+      color: var(--text-white);
+      box-shadow: 0 4px 16px rgba(255, 77, 41, 0.32);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .soc-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .soc-btn.reset-btn {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+
+    .soc-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .soc-row {
+      display: grid;
+      grid-template-columns: 115px 1.2fr 1fr 125px;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .soc-status {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      text-align: center;
+    }
+
+    .soc-status.warn {
+      background: rgba(255, 107, 53, 0.16);
+      color: #ff9a76;
+      border: 1px solid rgba(255, 107, 53, 0.4);
+    }
+
+    .soc-status.blocked {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .soc-ai-log {
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.09);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #d8b4fe;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX ZOOM IMMAGINI
+       ========================================================================== */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(2, 2, 5, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .lightbox-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-img {
+      max-height: 80vh;
+      max-width: 92vw;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-silver);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent-coral);
+      border-color: var(--accent-coral);
+    }
+
+    /* Toast feedback copia CLI */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 1300;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #13131e;
+      border: 1px solid var(--accent-coral);
+      color: var(--text-white);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .credentials-strip,
+      .spec-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-top-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .soc-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(5, 5, 8, 0.98);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 24px 24px;
+        gap: 8px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 108px;
+      }
+
+      .modal-header,
+      .modal-body {
+        padding: 20px;
+      }
+
+      .pipeline-steps,
+      .soc-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sfondi ambientali Darktrace -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVBAR STICKY GLASSMORPHIC
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#profilo" class="wordmark" aria-label="Marco Clerico Home">
+        <span class="wordmark-mark">MC</span>
+        <span>MARCO CLERICO <span class="wordmark-slash">/</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Apri menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigazione principale">
+        <a href="#profilo" class="nav-link">Profilo</a>
+        <a href="#competenze" class="nav-link">Competenze</a>
+        <a href="#progetti" class="nav-link">Progetti</a>
+        <a href="#contatti" class="nav-link">Contatti</a>
+        <a href="https://www.linkedin.com/in/marco-clerico-9125a819b/" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <span>LinkedIn</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO & PROFILO PROFESSIONALE
+         ====================================================================== -->
+    <section id="profilo" class="hero">
+      <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>/ INGEGNERE INFORMATICO &bull; IT & CYBERSECURITY SPECIALIST &bull; INDUSTRY 4.0</span>
+        </div>
+
+        <h1 class="hero-title">Marco <span>Clerico</span></h1>
+
+        <p class="hero-headline">
+          Ingegnere Informatico | IT &amp; Cybersecurity Specialist | Intelligent Manufacturing &amp; Software Development
+        </p>
+
+        <p class="hero-bio">
+          Progetto, sviluppo e metto in sicurezza infrastrutture IT e soluzioni software complesse, accompagnando le aziende nei processi di trasformazione digitale e Industry 4.0.
+          Grazie a una formazione solida — Laurea in Ingegneria Informatica, diploma di Perito Informatico e un Master in Cybersecurity — unisco la visione dello sviluppatore a quella del sistemista, garantendo architetture scalabili, efficienti e sicure fin dalla progettazione (Security by Design).
+        </p>
+
+        <div class="hero-actions">
+          <a href="#progetti" class="btn btn-coral">
+            <span>Esplora i Progetti</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/marco-clerico-9125a819b/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <span>Profilo LinkedIn</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <!-- Strip Qualifiche -->
+        <div class="credentials-strip">
+          <div class="credential-card">
+            <div class="credential-label">/ Laurea</div>
+            <div class="credential-value">Ingegneria Informatica</div>
+          </div>
+          <div class="credential-card">
+            <div class="credential-label">/ Master</div>
+            <div class="credential-value">Cybersecurity</div>
+          </div>
+          <div class="credential-card">
+            <div class="credential-label">/ Diploma</div>
+            <div class="credential-value">Perito Informatico</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. AMBITI DI SPECIALIZZAZIONE
+         ====================================================================== -->
+    <section id="competenze">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">/ SPECIALIZZAZIONI</span>
+          <h2 class="section-title">Ambiti di Specializzazione</h2>
+          <p class="section-subtitle">
+            Visione sistemistica, sicurezza by design e sviluppo applicativo per infrastrutture enterprise e ambienti industriali connessi.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="enterprise-card reveal">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <span class="card-eyebrow">/ INFRASTRUTTURE IT &amp; CYBERSECURITY</span>
+            <h3 class="card-title">Cybersecurity &amp; Infrastrutture IT</h3>
+            <p class="card-text">
+              Progettazione, amministrazione e messa in sicurezza di infrastrutture enterprise ad alta disponibilità. Gestione di architetture iperconvergenti (Nutanix), nodi cluster, ambienti virtualizzati (VMware, Hyper-V, Proxmox) e 	      Windows Server. Pianificazione di strategie di backup e disaster recovery (Veeam, NAKIVO) e monitoraggio proattivo delle minacce tramite piattaforme basate su AI (Darktrace) e sistemi NIDS/IPS adattivi.
+            </p>
+          </article>
+
+          <article class="enterprise-card reveal">
+            <div class="card-icon violet">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <span class="card-eyebrow violet">/ INDUSTRY 4.0 &amp; AUTOMAZIONE</span>
+            <h3 class="card-title">Industry 4.0 &amp; Automazione</h3>
+            <p class="card-text">
+              Sviluppo di soluzioni software per il controllo e il monitoraggio dei macchinari produttivi, interfacciamento con i sistemi gestionali e applicazione di tecniche di Machine Learning per l'analisi delle performance e 		      l'ottimizzazione continua delle linee industriali..
+            </p>
+          </article>
+
+          <article class="enterprise-card reveal">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <span class="card-eyebrow">/ SVILUPPO SOFTWARE FULL STACK</span>
+            <h3 class="card-title">Sviluppo Software Full Stack</h3>
+            <p class="card-text">
+              Realizzazione di applicativi aziendali, dashboard e integrazioni tra sistemi eterogenei con focus su codice pulito, sicuro e scalabile (C#, .NET, C++, Python, SQL/PostgreSQL). Integrazione di modelli di Intelligenza 		      Artificiale e architetture Agentic AI per progettare workflow autonomi, automatizzare processi complessi e costruire soluzioni adattive.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. STACK TECNOLOGICO PRINCIPALE & LINGUE
+         ====================================================================== -->
+    <section class="stack-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-violet">/ STACK TECNOLOGICO</span>
+          <h2 class="section-title">Stack Tecnologico Principale</h2>
+          <p class="section-subtitle">
+            Tecnologie, piattaforme e strumenti impiegati quotidianamente per la difesa perimetrale, la gestione sistemistica e l'ingegneria del software.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card reveal">
+            <div class="stack-header">
+              <h3 class="stack-title">Cybersecurity &amp; Networking</h3>
+              <span class="stack-index">01 // SEC</span>
+            </div>
+            <div class="pill-list">
+              <span class="tech-pill">Vulnerability Assessment &amp; Penetration Testing</span>
+              <span class="tech-pill">Network Security (Firewall, VPN, VLAN)</span>
+              <span class="tech-pill">Hardening dei sistemi</span>
+              <span class="tech-pill">SIEM / Log Monitoring</span>
+              <span class="tech-pill">Risk Management</span>
+              <span class="tech-pill">Security by Design</span>
+	      <span class="tech-pill">LibraEsva aka LibraCyber</span>	
+            </div>
+          </div>
+
+          <div class="stack-card reveal">
+            <div class="stack-header">
+              <h3 class="stack-title">Virtualizzazione, Sistemi &amp; Backup</h3>
+              <span class="stack-index">02 // INFRA</span>
+            </div>
+            <div class="pill-list">
+              <span class="tech-pill">VMware</span>
+              <span class="tech-pill">Microsoft Hyper-V</span>
+              <span class="tech-pill">Proxmox VE</span>
+              <span class="tech-pill">Windows Server (Active Directory, GPO, DNS/DHCP)</span>
+              <span class="tech-pill">Ambienti Linux</span>
+              <span class="tech-pill">NAKIVO Backup &amp; Replication</span>
+	      <span class="tech-pill">Nutanix</span>
+              <span class="tech-pill">Disaster Recovery</span>
+            </div>
+          </div>
+
+          <div class="stack-card reveal">
+            <div class="stack-header">
+              <h3 class="stack-title">Sviluppo &amp; Database</h3>
+              <span class="stack-index">03 // DEV</span>
+            </div>
+            <div class="pill-list">
+              <span class="tech-pill">C# (.NET)</span>
+              <span class="tech-pill">C++</span>
+              <span class="tech-pill">C</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Java</span>
+              <span class="tech-pill">PHP</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">SQL</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">REST API &amp; System Integration</span>
+            </div>
+          </div>
+
+          <div class="stack-card reveal">
+            <div class="stack-header">
+              <h3 class="stack-title">Hardware &amp; IoT</h3>
+              <span class="stack-index">04 // HW</span>
+            </div>
+            <div class="pill-list">
+              <span class="tech-pill">Arduino</span>
+              <span class="tech-pill">Diagnostica infrastrutturale</span>
+              <span class="tech-pill">Manutenzione infrastrutturale</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="languages-bar reveal">
+          <span class="lang-title">/ Lingue</span>
+          <div class="lang-list">
+            <span class="lang-item">Italiano <span class="lang-badge">Madrelingua</span></span>
+            <span class="lang-item">Inglese <span class="lang-badge">B1</span></span>
+            <span class="lang-item">Croato <span class="lang-badge">B1/A2</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PROGETTI SELEZIONATI (INTERATTIVI)
+         ====================================================================== -->
+    <section id="progetti">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">/ PROGETTI SELEZIONATI</span>
+          <h2 class="section-title">Progetti &amp; Ricerca</h2>
+          <p class="section-subtitle">
+            Clicca su un progetto per aprire la scheda tecnica completa con gli screenshot reali, le simulazioni interattive dell'interfaccia e i dettagli architetturali.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Progetto 1: Sentinel -->
+          <article class="project-card reveal" role="button" tabindex="0" data-project="sentinel" aria-label="Apri dettagli progetto Sentinel">
+            <div class="project-meta">
+              <span class="project-tag">/ MOBILE SECURITY &bull; ANDROID 16</span>
+              <span class="project-badge-pill">5 Screen + Sim</span>
+            </div>
+            <h3 class="project-title">Sentinel</h3>
+            <p class="project-summary">
+              Applicazione di sicurezza mobile sviluppata nativamente in Kotlin e Jetpack Compose per Android 16 (API 36), progettata per monitorare, analizzare e filtrare il traffico di rete direttamente on-device senza dipendere da server esterni.
+            </p>
+            <div class="project-mini-tags">
+              <span class="mini-tag">Kotlin</span>
+              <span class="mini-tag">VpnService</span>
+              <span class="mini-tag">QUIC Anti-Bypass</span>
+              <span class="mini-tag">SHA-256</span>
+            </div>
+            <span class="project-action">Apri scheda progetto &rarr;</span>
+          </article>
+
+          <!-- Progetto 2: IT Specialist HUB -->
+          <article class="project-card reveal" role="button" tabindex="0" data-project="ithub" aria-label="Apri dettagli progetto IT Specialist HUB">
+            <div class="project-meta">
+              <span class="project-tag violet">/ ANDROID APP &bull; AI &amp; TROUBLESHOOTING</span>
+              <span class="project-badge-pill">4 Screen + Sim</span>
+            </div>
+            <h3 class="project-title">IT Specialist HUB</h3>
+            <p class="project-summary">
+              Applicazione Android nativa rivolta a IT Specialist, System Administrator e Network Engineer (dal livello Junior al Senior) per la consultazione rapida, il troubleshooting sul campo e l'approfondimento tecnico continuo.
+            </p>
+            <div class="project-mini-tags">
+              <span class="mini-tag">Jetpack Compose</span>
+              <span class="mini-tag">Google Gemini API</span>
+              <span class="mini-tag">MVVM</span>
+              <span class="mini-tag">Export PDF</span>
+            </div>
+            <span class="project-action">Apri scheda progetto &rarr;</span>
+          </article>
+
+          <!-- Progetto 3: Sistema NIDS/IPS Adattivo -->
+          <article class="project-card reveal" role="button" tabindex="0" data-project="nids" aria-label="Apri dettagli progetto Sistema NIDS/IPS Adattivo">
+            <div class="project-meta">
+              <span class="project-tag">/ TESI DI MASTER &bull; AI &amp; NETWORK DEFENSE</span>
+              <span class="project-badge-pill">Pipeline + Live AI</span>
+            </div>
+            <h3 class="project-title">Sistema NIDS/IPS Adattivo (AI &amp; Human-in-the-Loop)</h3>
+            <p class="project-summary">
+              Progettazione e sviluppo di un prototipo di Network Intrusion Detection &amp; Prevention System (NIDS/IPS) potenziato dall'Intelligenza Artificiale per il monitoraggio e la difesa del traffico di rete e web.
+            </p>
+            <div class="project-mini-tags">
+              <span class="mini-tag">Python ML</span>
+              <span class="mini-tag">Suricata / Zeek</span>
+              <span class="mini-tag">Human-in-the-Loop</span>
+            </div>
+            <span class="project-action">Apri scheda progetto &rarr;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CTA CONTATTI
+         ====================================================================== -->
+    <section id="contatti" class="contact-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-content">
+            <span class="eyebrow">/ CONTATTI &amp; COLLABORAZIONI</span>
+            <h2 class="cta-title">Collaboriamo su infrastrutture sicure e soluzioni software</h2>
+            <p class="cta-text">
+              Disponibile per confronti tecnici, progetti di Cybersecurity, infrastrutture IT, Industry 4.0 e sviluppo software. Connettiamoci direttamente su LinkedIn.
+            </p>
+          </div>
+          <div>
+            <a href="https://www.linkedin.com/in/marco-clerico-9125a819b/" target="_blank" rel="noopener noreferrer" class="btn btn-coral">
+              <span>Connettiti su LinkedIn</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER SELF-HOSTED
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Marco Clerico — Progettato, sviluppato e ospitato in self-hosting su VPS Aruba con aaPanel.</div>
+      <div class="footer-host-badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span>VPS ARUBA &bull; AAPANEL &bull; PURE STATIC</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALE DETTAGLIO PROGETTO
+       ======================================================================== -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow" id="modalEyebrow"></div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Chiudi modale">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Zoom Screenshot -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi anteprima ingrandita">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Anteprima ingrandita" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Toast notifiche (es. copia comando CLI) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CANVAS NEURAL MESH (HERO BACKGROUND STILE DARKTRACE)
+         ====================================================================== */
+      function initNeuralCanvas() {
+        const canvas = document.getElementById('neuralCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const hero = document.getElementById('profilo');
+        let width = 0;
+        let height = 0;
+        let nodes = [];
+        const mouse = { x: -9999, y: -9999 };
+
+        function resize() {
+          const rect = hero.getBoundingClientRect();
+          width = canvas.width = rect.width;
+          height = canvas.height = rect.height;
+          const count = Math.min(54, Math.max(24, Math.floor((width * height) / 24000)));
+          nodes = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            r: Math.random() * 1.8 + 1.1,
+            color: i % 3 === 0 ? '#ff4d29' : '#8b5cf6'
+          }));
+        }
+
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+        });
+
+        hero.addEventListener('mouseleave', () => {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        });
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            // Leggera attrazione/interazione col cursore
+            const dxm = mouse.x - n.x;
+            const dym = mouse.y - n.y;
+            const distM = Math.hypot(dxm, dym);
+            if (distM < 150 && distM > 1) {
+              n.x -= (dxm / distM) * 0.35;
+              n.y -= (dym / distM) * 0.35;
+            }
+
+            // Connessioni tra nodi
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const dist = Math.hypot(n.x - m.x, n.y - m.y);
+              if (dist < 145) {
+                const alpha = (1 - dist / 145) * 0.24;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.strokeStyle =
+                  n.color === '#ff4d29' || m.color === '#ff4d29'
+                    ? `rgba(255, 77, 41, ${alpha})`
+                    : `rgba(139, 92, 246, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            // Disegno nodo
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = n.color;
+            ctx.fill();
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        draw();
+      }
+
+      /* ======================================================================
+         2. NAVBAR MOBILE & SCROLL REVEAL
+         ====================================================================== */
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+
+        navLinks.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* ======================================================================
+         3. TOAST & COPIA NEGLI APPUNTI (SICURA ANCHE IN IFRAME)
+         ====================================================================== */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Comando copiato: ' + text);
+        } catch (err) {
+          showToast('Impossibile copiare automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ======================================================================
+         4. DATI PROGETTI (COERENTI 100% CON GLI ALLEGATI)
+         ====================================================================== */
+      const PROJECTS = {
+        sentinel: {
+          eyebrow: '/ MOBILE SECURITY • ANDROID 16 (API 36)',
+          title: 'Sentinel',
+          intro:
+            'Applicazione di sicurezza mobile sviluppata nativamente in Kotlin e Jetpack Compose per Android 16 (API 36), progettata per monitorare, analizzare e filtrare il traffico di rete direttamente on-device senza dipendere da server esterni.',
+          features: [
+            {
+              label: 'Motore di rete & Firewall:',
+              text: 'Implementazione di un tunnel VPN locale (VpnService) con proxy user-space TCP/UDP, parsing dei pacchetti IPv4, risoluzione DNS e ispezione SNI su traffico HTTPS.'
+            },
+            {
+              label: 'Policy Engine:',
+              text: 'Regole configurabili per singolo indirizzo IP, sottorete, porta, protocollo (TCP/UDP) e singola app (ConnectivityManager UID tracking), oltre a Whitelist/Blocklist dinamiche e blocco preventivo del protocollo QUIC per evitare bypass del firewall.'
+            },
+            {
+              label: 'Motore Anti-Malware:',
+              text: 'Scansione in tempo reale tramite FileObserver con verifica hash SHA-256 e analisi euristica delle combinazioni di permessi critici sulle app installate.'
+            },
+            {
+              label: 'Automazione & Cloud:',
+              text: "Schedulazione di report giornalieri tramite WorkManager (con retention locale a 7 giorni) e client HTTP per l'invio asincrono di report e alert in formato JSON verso server cloud esterni."
+            },
+            {
+              label: 'UI/UX:',
+              text: 'Interfaccia realizzata in Material 3 con switch dinamico tra Dark Mode e Light Mode.'
+            }
+          ],
+          stack: ['Kotlin', 'Jetpack Compose', 'Android 16 (API 36)', 'VpnService', 'ConnectivityManager', 'FileObserver', 'SHA-256', 'WorkManager', 'Material 3'],
+          type: 'app',
+          screenshots: [
+            { src: 'img/sentinel-stato.jpeg', title: 'Stato', caption: 'Stato — Sentinel Operativo, 60 connessioni analizzate, 36 pacchetti bloccati' },
+            { src: 'img/sentinel-firewall.jpeg', title: 'Firewall', caption: 'Firewall — Regole IP/Porta/Protocollo, Blocca Telemetria Pubblicitaria' },
+            { src: 'img/sentinel-traffico.jpeg', title: 'Traffico', caption: 'Traffico — Log in tempo reale, blocco QUIC/HTTP3 Anti-Bypass Android 16' },
+            { src: 'img/sentinel-report.jpeg', title: 'Report', caption: 'Report — Report quotidiani 7 giorni e Inoltro Server Cloud REST/JSON' },
+            { src: 'img/sentinel-antivirus.jpeg', title: 'Antivirus', caption: 'Antivirus — Scansione SHA-256, Web Shield, Analisi Euristica Permessi APK' }
+          ],
+          simScreens: [
+            {
+              label: 'Stato',
+              html: `
+                <div class="mock-topbar"><span>🛡️ Sentinel</span><span>☀</span></div>
+                <div class="mock-body">
+                  <div class="mock-card">
+                    <div class="mock-green" style="font-weight:700;">SENTINEL OPERATIVO</div>
+                    <div class="mock-muted">Ispezione locale attiva (1 regole)</div>
+                  </div>
+                  <div class="mock-power"><span style="font-size:19px;">⏻</span><span>ATTIVO</span></div>
+                  <div class="mock-grid-2">
+                    <div class="mock-card"><div class="mock-muted">Connessioni</div><div class="mock-num mock-green">60</div></div>
+                    <div class="mock-card"><div class="mock-muted">Bloccati</div><div class="mock-num mock-red">36</div></div>
+                  </div>
+                  <div class="mock-card"><div class="mock-muted">Alert Antivirus &amp; Euristica</div><div class="mock-num mock-green">0</div></div>
+                </div>
+                <div class="mock-navbar"><span class="active-nav">Stato</span><span>Firewall</span><span>Traffico</span><span>Report</span><span>Antivirus</span></div>
+              `
+            },
+            {
+              label: 'Firewall',
+              html: `
+                <div class="mock-topbar"><span>🛡️ Sentinel</span><span>☀</span></div>
+                <div class="mock-body">
+                  <div style="display:flex;justify-content:space-around;font-size:10px;border-bottom:1px solid #1e293b;padding-bottom:6px;">
+                    <span class="mock-green" style="font-weight:700;">Regole (1)</span><span class="mock-muted">IP / Liste</span><span class="mock-muted">App (0)</span>
+                  </div>
+                  <div style="background:#00e676;color:#04130b;border-radius:99px;padding:7px;font-weight:700;text-align:center;font-size:10px;">
+                    + Nuova Regola Firewall
+                  </div>
+                  <div class="mock-card" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <div>
+                      <div style="font-weight:700;">Blocca Telemetria</div>
+                      <div class="mock-red" style="font-size:9px;">BLOCCA • doubleclick.net • ALL</div>
+                    </div>
+                    <span class="mock-switch"></span>
+                  </div>
+                </div>
+                <div class="mock-navbar"><span>Stato</span><span class="active-nav">Firewall</span><span>Traffico</span><span>Report</span><span>Antivirus</span></div>
+              `
+            },
+            {
+              label: 'Traffico',
+              html: `
+                <div class="mock-topbar"><span>🛡️ Sentinel</span><span>☀</span></div>
+                <div class="mock-body">
+                  <div style="display:flex;justify-content:space-between;font-size:9px;">
+                    <span style="border:1px solid #475569;padding:2px 6px;border-radius:5px;">Solo Bloccati</span>
+                    <span class="mock-green">Pulisci Log</span>
+                  </div>
+                  <div class="mock-card">
+                    <div style="display:flex;justify-content:space-between;font-weight:700;"><span>WhatsApp</span><span class="mock-muted">UDP:443</span></div>
+                    <div class="mock-red" style="font-size:9px;">api.whatsapp.net (157.240.203.60)</div>
+                    <div class="mock-red" style="font-size:8.5px;">BLOCCATO QUIC/HTTP3 (Anti-Bypass)</div>
+                  </div>
+                  <div class="mock-card">
+                    <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Messenger</span><span class="mock-muted">UDP:443</span></div>
+                    <div class="mock-red" style="font-size:9px;">157.240.203.35</div>
+                    <div class="mock-red" style="font-size:8.5px;">BLOCCATO QUIC/HTTP3 (Anti-Bypass)</div>
+                  </div>
+                </div>
+                <div class="mock-navbar"><span>Stato</span><span>Firewall</span><span class="active-nav">Traffico</span><span>Report</span><span>Antivirus</span></div>
+              `
+            },
+            {
+              label: 'Report',
+              html: `
+                <div class="mock-topbar"><span>🛡️ Sentinel</span><span>☀</span></div>
+                <div class="mock-body">
+                  <div class="mock-card">
+                    <div style="font-weight:700;margin-bottom:4px;">Report Quotidiani</div>
+                    <div class="mock-muted" style="margin-bottom:7px;">Conservati 7 giorni via WorkManager.</div>
+                    <div style="background:#00e676;color:#04130b;border-radius:99px;padding:6px;text-align:center;font-weight:700;font-size:9.5px;">Genera e Invia Report</div>
+                  </div>
+                  <div class="mock-card">
+                    <div style="font-weight:700;margin-bottom:4px;">Inoltro Cloud (REST/JSON)</div>
+                    <div class="mock-muted" style="margin-bottom:5px;">HTTP POST verso server esterno</div>
+                    <div class="mock-cli-box"><span>https://api.tuoserver.it/sentinel</span></div>
+                  </div>
+                </div>
+                <div class="mock-navbar"><span>Stato</span><span>Firewall</span><span>Traffico</span><span class="active-nav">Report</span><span>Antivirus</span></div>
+              `
+            },
+            {
+              label: 'Antivirus',
+              html: `
+                <div class="mock-topbar"><span>🛡️ Sentinel</span><span>☀</span></div>
+                <div class="mock-body">
+                  <div class="mock-card">
+                    <div style="font-weight:700;margin-bottom:3px;">Scansione Antivirus</div>
+                    <div class="mock-muted" style="margin-bottom:6px;">SHA-256 &amp; analisi euristica APK</div>
+                    <div style="background:#00e676;color:#04130b;border-radius:99px;padding:6px;text-align:center;font-weight:700;font-size:9.5px;">Avvia Scansione Completa</div>
+                  </div>
+                  <div class="mock-card" style="display:flex;flex-direction:column;gap:6px;font-size:9.5px;">
+                    <div style="display:flex;justify-content:space-between;"><span>Web Shield</span><span class="mock-switch"></span></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Anti-Bypass QUIC</span><span class="mock-switch"></span></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Real-Time Download</span><span class="mock-switch"></span></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Euristica Permessi</span><span class="mock-switch"></span></div>
+                  </div>
+                </div>
+                <div class="mock-navbar"><span>Stato</span><span>Firewall</span><span>Traffico</span><span>Report</span><span class="active-nav">Antivirus</span></div>
+              `
+            }
+          ]
+        },
+
+        ithub: {
+          eyebrow: '/ ANDROID APP • AI & TROUBLESHOOTING',
+          title: 'IT Specialist HUB',
+          intro:
+            "Ho progettato e sviluppato un'applicazione Android nativa rivolta a IT Specialist, System Administrator e Network Engineer (dal livello Junior al Senior) per la consultazione rapida, il troubleshooting sul campo e l'approfondimento tecnico continuo.",
+          features: [
+            {
+              label: 'Catalogo Tecnico Multi-Livello:',
+              text: 'Organizzazione strutturata per macro-aree (Networking, Firewall & Sicurezza, Server Linux/Windows, Virtualizzazione/Storage, Cloud & DevOps) con filtri per livello di competenza, comandi CLI pronti da copiare e procedure di diagnostica.'
+            },
+            {
+              label: 'Motore di Ricerca Ibrido (AI + Web Bilingue):',
+              text: 'Integrazione con le API di Google Gemini per generare guide tecniche strutturate (architettura, configurazioni reali ed esercizi svolti) affiancata a ricerche parallele su fonti web in italiano e inglese.'
+            },
+            {
+              label: 'Export PDF Nativo:',
+              text: "Generazione off-line di schede tecniche e report impaginati tramite l'API PdfDocument di Android, con salvataggio diretto nella cartella Download del dispositivo."
+            }
+          ],
+          stack: [
+            'Kotlin',
+            'Jetpack Compose (Material 3)',
+            'Android 16 (API 36)',
+            'Architettura MVVM',
+            'Coroutines & StateFlow',
+            'Retrofit',
+            'Kotlinx Serialization',
+            'Google Gemini API'
+          ],
+          type: 'app',
+          screenshots: [
+            { src: 'img/ithub-catalogo.jpeg', title: 'Catalogo', caption: 'Catalogo Junior→Senior — Networking, filtri Base/Intermedio/Avanzato' },
+            { src: 'img/ithub-scheda.jpeg', title: 'Scheda CLI', caption: 'Approfondimento Tecnico — Stateful Firewall, concetti e comandi CLI nftables/conntrack' },
+            { src: 'img/ithub-troubleshooting.jpeg', title: 'Troubleshooting', caption: 'Troubleshooting sul Campo & Approfondimento Web bilingue' },
+            { src: 'img/ithub-pdf.jpeg', title: 'Export PDF', caption: 'Export PDF Nativo — salvataggio automatico in Download' }
+          ],
+          simScreens: [
+            {
+              label: 'Catalogo',
+              html: `
+                <div class="mock-topbar"><div><div>IT Specialist Hub</div><div class="mock-cyan" style="font-size:8.5px;">Catalogo Junior→Senior</div></div><span class="mock-green">🔑</span></div>
+                <div class="mock-body">
+                  <div class="mock-card" style="padding:6px 8px;color:#94a3b8;font-size:9.5px;">🔍 Cerca nel catalogo e sul Web...</div>
+                  <div class="mock-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>ISO/OSI &amp; Subnetting</strong><span style="background:#16a34a;padding:2px 6px;border-radius:99px;font-size:8px;">Junior</span></div>
+                    <div class="mock-muted" style="margin-top:3px;">7 livelli OSI, CIDR/VLSM IPv4/IPv6.</div>
+                  </div>
+                  <div class="mock-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>VLAN 802.1Q &amp; LACP</strong><span style="background:#ea580c;padding:2px 6px;border-radius:99px;font-size:8px;">Mid</span></div>
+                    <div class="mock-muted" style="margin-top:3px;">Segmentazione L2, RSTP/MSTP.</div>
+                  </div>
+                  <div class="mock-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>OSPF, BGP-4 &amp; VXLAN</strong><span style="background:#dc2626;padding:2px 6px;border-radius:99px;font-size:8px;">Senior</span></div>
+                    <div class="mock-muted" style="margin-top:3px;">Peering inter-AS e Spine-Leaf.</div>
+                  </div>
+                </div>
+              `
+            },
+            {
+              label: 'Scheda CLI',
+              html: `
+                <div class="mock-topbar"><span>← Stateful Firewall</span><span class="mock-cyan" style="font-size:10px;">PDF</span></div>
+                <div class="mock-body">
+                  <div class="mock-card">
+                    <div class="mock-cyan" style="font-weight:700;margin-bottom:3px;">Approfondimento Tecnico</div>
+                    <div class="mock-muted">Mantiene una State Table (IP, porte, TCP seq) consentendo il traffico di ritorno legittimo.</div>
+                  </div>
+                  <div style="font-weight:700;font-size:10px;">Concetti Fondamentali</div>
+                  <div class="mock-muted">• Default Deny in ingresso<br>• SNAT vs DNAT / Port Forwarding<br>• Segmentazione DMZ</div>
+                  <div style="font-weight:700;font-size:10px;">Comandi Pratici CLI</div>
+                  <div class="mock-cli-box">
+                    <span>sudo nft list ruleset</span>
+                    <button type="button" class="mock-copy-btn" data-copy="sudo nft list ruleset">Copia</button>
+                  </div>
+                </div>
+              `
+            },
+            {
+              label: 'Export PDF',
+              html: `
+                <div class="mock-topbar"><span>← Stateful Firewall</span><span class="mock-green" style="font-size:10px;">PDF ✓</span></div>
+                <div class="mock-body">
+                  <div class="mock-card">
+                    <div style="font-weight:700;margin-bottom:4px;">⚡ Troubleshooting sul Campo</div>
+                    <div class="mock-muted">Se il DNAT non funziona dall'esterno, verifica che il server interno abbia il firewall come Default Gateway.</div>
+                  </div>
+                  <div class="mock-card">
+                    <div style="font-weight:700;margin-bottom:3px;">Ricerca Ibrida AI + Web</div>
+                    <div class="mock-muted">Guida strutturata Google Gemini + fonti tecniche IT/EN.</div>
+                  </div>
+                  <div style="margin-top:auto;background:#f8fafc;color:#0f172a;border-radius:10px;padding:9px;font-size:9px;font-weight:700;">
+                    PDF salvato in Download:<br/>ITHub_Stateful_Firewall_NAT.pdf
+                  </div>
+                </div>
+              `
+            }
+          ]
+        },
+
+        nids: {
+          eyebrow: '/ TESI DI MASTER • AI & NETWORK DEFENSE',
+          title: 'Sistema NIDS/IPS Adattivo basato su AI e Human-in-the-Loop',
+          intro:
+            "Progettazione e sviluppo di un prototipo di Network Intrusion Detection & Prevention System (NIDS/IPS) potenziato dall'Intelligenza Artificiale per il monitoraggio e la difesa del traffico di rete e web.",
+          features: [
+            {
+              label: 'Analisi a doppio livello:',
+              text: 'integrazione di motori di scansione basati su regole statiche (Suricata/Zeek) con un modello di Machine Learning in Python per la classificazione dinamica del traffico sicuro vs malevolo.'
+            },
+            {
+              label: 'Apprendimento adattivo (Human-in-the-Loop):',
+              text: "implementazione di un meccanismo di feedback continuo che permette all'AI di apprendere dal blocco manuale di un IP/attacco, estraendone il profilo comportamentale e di rete (pattern HTTP, subnet/ASN) per bloccare automaticamente minacce simili in futuro."
+            },
+            {
+              label: 'Reporting e Incident Response:',
+              text: 'sviluppo di una dashboard per il tracciamento dettagliato degli attacchi (IP sorgente, tipologia di minaccia, infrastruttura e dispositivo target) a supporto della riduzione dei falsi positivi e dei tempi di risposta (MTTR).'
+            }
+          ],
+          stack: ['Python', 'Machine Learning', 'Suricata', 'Zeek', 'NIDS/IPS', 'Human-in-the-Loop', 'Incident Response', 'SOC Dashboard'],
+          type: 'nids'
+        }
+      };
+
+      /* ======================================================================
+         5. LOGICA MODALE, GALLERIA, SIMULAZIONE & LIGHTBOX
+         ====================================================================== */
+      const modal = document.getElementById('projectModal');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalClose = document.getElementById('modalClose');
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      let lastFocused = null;
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      function buildFeaturesHtml(project) {
+        const list = project.features
+          .map((f) => `<li><strong>${f.label}</strong> ${f.text}</li>`)
+          .join('');
+        const tags = project.stack.map((t) => `<span class="mini-tag">${t}</span>`).join('');
+        return `
+          <div>
+            <p class="modal-intro">${project.intro}</p>
+            <h4 class="modal-subhead">/ Caratteristiche Tecniche</h4>
+            <ul class="feature-list">${list}</ul>
+            <h4 class="modal-subhead">/ Stack Tecnologico</h4>
+            <div class="project-mini-tags" style="margin-bottom:0;">${tags}</div>
+          </div>
+        `;
+      }
+
+      function buildAppShowcaseHtml(project) {
+        const shotsHtml = project.screenshots
+          .map(
+            (s, idx) => `
+            <div class="shot-card" data-shot-idx="${idx}" title="Clicca per ingrandire">
+              <div class="shot-thumb-wrap">
+                <img src="${s.src}" alt="${s.caption}" />
+                <div class="shot-fallback">
+                  <div class="shot-fallback-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                  </div>
+                  <span class="shot-fallback-file">${s.src}</span>
+                  <span class="shot-fallback-hint">Carica lo screenshot allegato in questa cartella su aaPanel</span>
+                </div>
+              </div>
+              <div class="shot-caption">
+                <span>${s.title}</span>
+                <span class="shot-zoom-badge">ZOOM</span>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        const simTabsHtml = project.simScreens
+          .map(
+            (sc, idx) =>
+              `<button type="button" class="sim-tab ${idx === 0 ? 'active' : ''}" data-sim-idx="${idx}">${sc.label}</button>`
+          )
+          .join('');
+
+        return `
+          <div class="visual-showcase">
+            <div class="mode-switcher" role="tablist">
+              <button type="button" class="mode-btn active" data-mode="real">Screenshot Reali (Allegati)</button>
+              <button type="button" class="mode-btn" data-mode="sim">Simulazione Interattiva UI</button>
+            </div>
+
+            <div class="mode-panel active" data-panel="real">
+              <div class="real-gallery-grid">${shotsHtml}</div>
+              <p class="gallery-note">
+                Clicca su uno screenshot caricato per aprirlo a schermo intero, oppure passa alla tab <strong>Simulazione Interattiva UI</strong>.
+              </p>
+            </div>
+
+            <div class="mode-panel" data-panel="sim">
+              <div class="sim-wrapper">
+                <div class="sim-tabs">${simTabsHtml}</div>
+                <div class="phone-sim" id="phoneSimContainer">${project.simScreens[0].html}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildNidsVisualsHtml() {
+        return `
+          <div class="nids-visual-block">
+            <div class="pipeline-box">
+              <h4 class="modal-subhead" style="margin-bottom:4px;">/ Architettura Pipeline NIDS/IPS</h4>
+              <p style="font-size:0.84rem;color:var(--text-silver);">
+                Motore ibrido a doppio livello con classificazione Machine Learning e ciclo di apprendimento continuo Human-in-the-Loop.
+              </p>
+              <div class="pipeline-steps">
+                <div class="pipe-node">
+                  <span class="pipe-step-num">01 // INGRESS</span>
+                  <div class="pipe-node-title">Traffico Rete / Web</div>
+                  <div class="pipe-node-desc">Flussi IP, pacchetti TCP/UDP e payload HTTP/HTTPS in transito</div>
+                </div>
+                <div class="pipe-node violet">
+                  <span class="pipe-step-num">02 // STATIC RULES</span>
+                  <div class="pipe-node-title">Suricata / Zeek</div>
+                  <div class="pipe-node-desc">Scansione signature-based, regole statiche ed estrazione telemetria</div>
+                </div>
+                <div class="pipe-node coral">
+                  <span class="pipe-step-num">03 // AI ENGINE</span>
+                  <div class="pipe-node-title">Modello ML (Python)</div>
+                  <div class="pipe-node-desc">Classificazione dinamica del traffico sicuro vs malevolo</div>
+                </div>
+                <div class="pipe-node">
+                  <span class="pipe-step-num">04 // RESPONSE</span>
+                  <div class="pipe-node-title">IPS &amp; Dashboard SOC</div>
+                  <div class="pipe-node-desc">Blocco automatico, tracking target e riduzione MTTR &amp; falsi positivi</div>
+                </div>
+              </div>
+              <div class="pipe-flow-bar">
+                &#8634; FEEDBACK LOOP HUMAN-IN-THE-LOOP &rarr; Estrazione pattern HTTP + Subnet/ASN dal blocco manuale &rarr; Aggiornamento dinamico AI
+              </div>
+            </div>
+
+            <!-- Live Incident Response & Adaptive Feedback Console -->
+            <div class="soc-console">
+              <div class="soc-header">
+                <div class="soc-title">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>LIVE INCIDENT RESPONSE &amp; ADAPTIVE FEEDBACK CONSOLE</span>
+                </div>
+                <button type="button" class="soc-btn" id="hitlSimulateBtn">
+                  Simula Blocco Manuale (Human-in-the-Loop)
+                </button>
+              </div>
+              <div class="soc-body" id="socBody">
+                <div class="soc-row">
+                  <span style="color:#ff9a76;">185.220.101.42</span>
+                  <span>HTTP Anomaly: /wp-login brute + SQLi payload</span>
+                  <span style="color:var(--text-muted);">ASN 205100 • /24</span>
+                  <span class="soc-status warn" id="threatStatus1">SOSPETTO</span>
+                </div>
+                <div class="soc-row">
+                  <span style="color:#a78bfa;">185.220.101.87</span>
+                  <span>Pattern HTTP simile su endpoint /api/auth</span>
+                  <span style="color:var(--text-muted);">ASN 205100 • /24</span>
+                  <span class="soc-status warn" id="threatStatus2">IN ATTESA</span>
+                </div>
+                <div class="soc-ai-log" id="socAiLog">
+                  [AI-STATUS] In attesa di feedback operatore. Clicca su "Simula Blocco Manuale" per addestrare il modello sul profilo comportamentale dell'attacco.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindCopyButtons(rootEl) {
+        rootEl.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cmd = btn.getAttribute('data-copy');
+            copyTextFallback(cmd);
+          });
+        });
+      }
+
+      function openProjectModal(key) {
+        const project = PROJECTS[key];
+        if (!project) return;
+
+        lastFocused = document.activeElement;
+        modalEyebrow.textContent = project.eyebrow;
+        modalTitle.textContent = project.title;
+
+        if (project.type === 'app') {
+          modalBody.innerHTML = `
+            <div class="modal-top-grid">
+              ${buildFeaturesHtml(project)}
+              ${buildAppShowcaseHtml(project)}
+            </div>
+          `;
+
+          // Gestione switch Real Screenshots vs Interactive Simulation
+          modalBody.querySelectorAll('.mode-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const mode = btn.getAttribute('data-mode');
+              modalBody.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              modalBody.querySelectorAll('.mode-panel').forEach((p) => {
+                p.classList.toggle('active', p.getAttribute('data-panel') === mode);
+              });
+            });
+          });
+
+          // Gestione fallback e zoom lightbox sugli screenshot reali
+          modalBody.querySelectorAll('.shot-card').forEach((card) => {
+            const idx = Number(card.getAttribute('data-shot-idx'));
+            const shot = project.screenshots[idx];
+            const img = card.querySelector('img');
+            const fallback = card.querySelector('.shot-fallback');
+            let imgLoaded = true;
+
+            img.addEventListener('error', () => {
+              imgLoaded = false;
+              img.style.display = 'none';
+              fallback.classList.add('visible');
+            });
+
+            card.addEventListener('click', () => {
+              if (imgLoaded && img.complete && img.naturalWidth > 0) {
+                openLightbox(shot.src, shot.caption);
+              } else {
+                showToast('Carica "' + shot.src + '" su aaPanel per visualizzare lo zoom reale.');
+              }
+            });
+          });
+
+          // Gestione tab della simulazione interattiva
+          const phoneSim = modalBody.querySelector('#phoneSimContainer');
+          bindCopyButtons(phoneSim);
+
+          modalBody.querySelectorAll('.sim-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+              modalBody.querySelectorAll('.sim-tab').forEach((t) => t.classList.remove('active'));
+              tab.classList.add('active');
+              const sIdx = Number(tab.getAttribute('data-sim-idx'));
+              phoneSim.innerHTML = project.simScreens[sIdx].html;
+              bindCopyButtons(phoneSim);
+            });
+          });
+        } else {
+          // Progetto NIDS/IPS
+          modalBody.innerHTML = `
+            ${buildFeaturesHtml(project)}
+            ${buildNidsVisualsHtml()}
+          `;
+
+          const hitlBtn = modalBody.querySelector('#hitlSimulateBtn');
+          const status1 = modalBody.querySelector('#threatStatus1');
+          const status2 = modalBody.querySelector('#threatStatus2');
+          const aiLog = modalBody.querySelector('#socAiLog');
+          let simulated = false;
+
+          hitlBtn.addEventListener('click', () => {
+            simulated = !simulated;
+            if (simulated) {
+              status1.textContent = 'BLOCCO MANUALE';
+              status1.className = 'soc-status blocked';
+              status2.textContent = 'AUTO-BLOCCATO AI';
+              status2.className = 'soc-status blocked';
+              aiLog.innerHTML =
+                '[HITL FEEDBACK ACQUISITO] Profilo estratto: <strong>HTTP Payload Signature + Subnet 185.220.101.0/24 (ASN 205100)</strong>.<br/>[IPS ADATTIVO] Regola ML aggiornata automaticamente: 185.220.101.87 bloccato in tempo reale (-72% MTTR).';
+              hitlBtn.textContent = 'Ripristina Simulazione';
+              hitlBtn.classList.add('reset-btn');
+            } else {
+              status1.textContent = 'SOSPETTO';
+              status1.className = 'soc-status warn';
+              status2.textContent = 'IN ATTESA';
+              status2.className = 'soc-status warn';
+              aiLog.textContent =
+                '[AI-STATUS] In attesa di feedback operatore. Clicca su "Simula Blocco Manuale" per addestrare il modello sul profilo comportamentale dell\'attacco.';
+              hitlBtn.textContent = 'Simula Blocco Manuale (Human-in-the-Loop)';
+              hitlBtn.classList.remove('reset-btn');
+            }
+          });
+        }
+
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalBody.scrollTop = 0;
+        modalClose.focus();
+      }
+
+      function closeProjectModal() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+        const key = card.getAttribute('data-project');
+        card.addEventListener('click', () => openProjectModal(key));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectModal(key);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeProjectModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('active')) {
+            closeLightbox();
+          } else if (modal.classList.contains('active')) {
+            closeProjectModal();
+          }
+        }
+      });
+
+      window.addEventListener('load', initNeuralCanvas);
+    })();
+  </script>
+</body>
+</html>
